@@ -11,7 +11,8 @@ export default ({ data }) => {
     const isProgrammingPost = (post) =>
         post.node.frontmatter.tags &&
         post.node.frontmatter.tags.includes('programming')
-    const programmingPosts = posts.filter(isProgrammingPost)
+    const isNotDraft = (post) => !post.node.frontmatter.draft
+    const programmingPosts = posts.filter(isProgrammingPost).filter(isNotDraft)
     return (
         <Layout>
             <ExternalArticles />
@@ -42,6 +43,7 @@ export const pageQuery = graphql`
                         date(formatString: "MMMM DD, YYYY")
                         path
                         tags
+                        draft
                     }
                 }
             }
