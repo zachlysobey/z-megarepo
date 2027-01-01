@@ -7,6 +7,9 @@ on:
     branches: [ "master" ]
   workflow_dispatch:
 
+concurrency:
+  group: personal-website-${{ github.ref }}
+
 jobs:
   personal-website-ci:
     name: Personal Website CI
@@ -55,9 +58,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-
-    concurrency:
-      group: github-pages
 
     environment:
       name: github-pages
