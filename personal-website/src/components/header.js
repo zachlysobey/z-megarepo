@@ -20,7 +20,7 @@ const Header = ({ siteTitle }) => (
 
             <a
                 className="github-link"
-                href="https://github.com/zachlysobey/personal-site"
+                href="https://github.com/zachlysobey/z-megarepo/tree/master/personal-website"
             >
                 <img src={githubLogo} alt="GitHub" />
             </a>

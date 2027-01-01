@@ -1,5 +1,5 @@
 {
-  "name": "personal-site",
+  "name": "personal-website",
   "description": "Zach Lysobey's personal site",
   "version": "1.0.0",
   "author": "Zach Lysobey <zlysobey+dev@gmail.com>",
@@ -28,27 +28,20 @@
     "npm": ">=6.12"
   },
   "scripts": {
+    "start": "gatsby develop",
     "build": "gatsby build",
-    "build:travis": "gatsby build --prefix-paths",
-    "develop": "gatsby develop",
     "format": "prettier --write 'src/**/*.js'",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "precommit": "lint-staged",
-    "prepare": "husky install"
-  },
-  "lint-staged": {
-    "*.js": [
-      "prettier --write  --print-width 80 --tab-width 4 --no-semi --single-quote --trailing-comma all --arrow-parens always",
-      "git add"
-    ]
+    "test": "npm run build && jest",
+    "test:e2e": "jest"
   },
   "devDependencies": {
-    "husky": "^6.0.0",
-    "lint-staged": "^9.5.0",
+    "jest": "26.6.3",
     "prettier": "^1.19.1"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/zachlysobey/personal-site"
-  }
+    "url": "https://github.com/zachlysobey/z-megarepo",
+    "directory": "personal-website"
+  },
+  "private": true
 }

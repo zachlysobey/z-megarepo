@@ -1,12 +1,32 @@
-# Zach Lysobey Personal Site
+# personal-website
 
-[![Build Status](https://travis-ci.com/zachlysobey/personal-site.svg?branch=master)](https://travis-ci.com/zachlysobey/personal-site)
-[![styled with prettier](https://img.shields.io/badge/styled_with-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
-[![Greenkeeper badge](https://badges.greenkeeper.io/zachlysobey/personal-site.svg)](https://greenkeeper.io/)
+Zach's personal site and blog, a Gatsby 2 site served at
+<https://zach.lysobey.com>.
 
-Built using gatsby
+## Development
 
-- `npm run develop`: runs a live-reloading dev server
-- `npm run build`: builds the public folder locally
-- `npm run build:travis`: builds for travis gh-pages deploy
+```bash
+nvm use && npm install
+npm start     # dev server with live reload
+npm test      # build the site, then check the built pages
+```
 
+Posts are Markdown files in `src/pages/<year>/`. The `path` in a post's
+frontmatter is its URL, and `draft: true` keeps it off the post lists,
+though its page and `/drafts` are still public.
+
+## Deployment
+
+Merging to `master` publishes the site to GitHub Pages through the
+[Personal Website workflow](../.github/workflows/personal-website.yml).
+The custom domain is set in the repository's Pages settings.
+
+## Pinned toolchain
+
+Gatsby 2 needs Node 14, so this project stays off the repo-wide LTS
+version, and [Renovate](../renovate.json) skips it. Both exceptions end when
+the site is rebuilt on a current framework.
+
+## License
+
+[MIT](./LICENSE)
