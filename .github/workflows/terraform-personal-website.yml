@@ -1,0 +1,23 @@
+name: "Terraform: personal-website"
+
+on:
+  push:
+    branches: [master]
+    paths: [infra/personal-website/**, .github/workflows/terraform-personal-website.yml, .github/workflows/terraform.yml]
+  pull_request:
+    paths: [infra/personal-website/**, .github/workflows/terraform-personal-website.yml, .github/workflows/terraform.yml]
+
+concurrency:
+  group: terraform-personal-website-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  terraform:
+    uses: ./.github/workflows/terraform.yml
+    with:
+      module_name: personal-website
+      terraform_vars: '-var="project_id=${{ vars.GCP_PROJECT_ID }}"'
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
