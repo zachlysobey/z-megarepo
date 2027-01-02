@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+import { formatDate } from '../utils/formatDate'
+
+interface Props {
+    post: CollectionEntry<'posts'>
+}
+
+const { date, draft } = Astro.props.post.data
+---
+
+<h2>
+    <small>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {draft && ' (draft)'}
+    </small>
+    <slot />
+</h2>
+
+<style>
+    small {
+        display: block;
+        color: #666;
+        font-size: 0.65em;
+        font-style: italic;
+    }
+</style>

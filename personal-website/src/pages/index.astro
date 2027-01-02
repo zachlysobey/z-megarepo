@@ -1,0 +1,39 @@
+---
+import Callout from '../components/Callout.astro'
+import PostList from '../components/PostList.astro'
+import Layout from '../layouts/Layout.astro'
+import { getPosts } from '../utils/getPosts'
+
+const posts = await getPosts()
+---
+
+<Layout>
+    <Callout>
+        <img
+            alt="Zach's photo with a mustache on a mountain"
+            src="/zach-mustache-mountain.jpg"
+        />
+        <h2>Hello World!</h2>
+        <p>
+            I don't really advertise the existence of this blog, nor do I have
+            anyone visiting it, and as such, I have not had much motivation to
+            keep the quality very high.
+        </p>
+        <p>
+            <strong>Here be dragons.</strong> Expect to see incomplete work,
+            un-editted prose, and half-baked ideas below.
+        </p>
+        <p>
+            That said, I've been putting more work into it lately, and it may
+            yet become something that I am proud of. Stay tuned!
+        </p>
+    </Callout>
+    <PostList posts={posts} />
+</Layout>
+
+<style>
+    img {
+        float: right;
+        padding: 0 0 1rem 1rem;
+    }
+</style>
