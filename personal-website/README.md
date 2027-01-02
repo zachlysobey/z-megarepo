@@ -17,9 +17,10 @@ though its page and `/drafts` are still public.
 
 ## Deployment
 
-Merging to `master` publishes the site to GitHub Pages through the
+Merging to `master` publishes the site to a Cloud Storage bucket through the
 [Personal Website workflow](../.github/workflows/personal-website.yml).
-The custom domain is set in the repository's Pages settings.
+Cloudflare serves the bucket at the site's domain. See
+[`infra/personal-website/`](../infra/personal-website/).
 
 ## Pinned toolchain
 
