@@ -34,7 +34,7 @@ if gcloud iam service-accounts describe "$SA_EMAIL" &>/dev/null; then
 else
   gcloud iam service-accounts create "$SA_NAME" --display-name="Terraform CI"
 fi
-for role in roles/compute.admin roles/iam.serviceAccountUser; do
+for role in roles/compute.admin roles/iam.serviceAccountUser roles/storage.admin; do
   gcloud projects add-iam-policy-binding "$PROJECT_ID" \
     --member="serviceAccount:${SA_EMAIL}" --role="$role" --quiet
 done

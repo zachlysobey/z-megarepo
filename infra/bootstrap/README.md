@@ -12,8 +12,8 @@ if needed.
 2. A GCS bucket (`z-megarepo-tfstate`) for Terraform remote state, with
    versioning enabled.
 3. A `terraform-ci` service account with project-level roles
-   (`compute.admin`, `iam.serviceAccountUser`) and bucket-scoped
-   `storage.objectAdmin` on the state bucket.
+   (`compute.admin`, `iam.serviceAccountUser`, `storage.admin`) and
+   bucket-scoped `storage.objectAdmin` on the state bucket.
 4. **Workload Identity Federation** (WIF) so GitHub Actions can authenticate
    as that service account — no long-lived keys required.
 
