@@ -75,6 +75,11 @@ jobs:
 
       - uses: google-github-actions/setup-gcloud@v3
 
+      - name: Wait for Terraform to create the bucket
+        run: >-
+          timeout 180 bash -c
+          'until gcloud storage buckets describe gs://zach.lysobey.com > /dev/null; do sleep 10; done'
+
       - name: Sync site to bucket
         run: >-
           gcloud storage rsync --recursive
