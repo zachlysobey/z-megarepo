@@ -1,0 +1,28 @@
+---
+import Callout from '../components/Callout.astro'
+import PostList from '../components/PostList.astro'
+import { externalArticles } from '../data/externalArticles'
+import Layout from '../layouts/Layout.astro'
+import { getPosts } from '../utils/getPosts'
+
+const posts = (await getPosts()).filter(({ data }) =>
+    data.tags.includes('programming'),
+)
+---
+
+<Layout title="#programming">
+    <Callout>
+        <h3>External Articles</h3>
+        <p>Articles and things I've written that are hosted elsewhere.</p>
+        <ul>
+            {externalArticles.map(({ url, title }) => (
+                <li>
+                    <a href={url}>(Lifion Engineering Blog) {title}</a>
+                </li>
+            ))}
+        </ul>
+    </Callout>
+    <h2>#programming</h2>
+    <PostList posts={posts} />
+    <a href="/">back home</a>
+</Layout>

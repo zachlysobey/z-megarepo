@@ -1,0 +1,22 @@
+---
+const measurementId = 'G-79M67WPV7S'
+
+const configure = `
+window['ga-disable-${measurementId}'] = navigator.doNotTrack === '1';
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${measurementId}');
+`
+---
+
+{import.meta.env.PROD && (
+    <>
+        <script is:inline set:html={configure} />
+        <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+        />
+    </>
+)}

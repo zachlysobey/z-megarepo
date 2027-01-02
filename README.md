@@ -16,7 +16,7 @@ z-megarepo/
 ├── infra/                  # GCP infrastructure (Terraform)
 ├── personal-mobile-app/    # Expo/React Native mobile app
 ├── personal-webapp/        # Next.js + React 19 + TypeScript
-├── personal-website/       # Gatsby blog (zach.lysobey.com)
+├── personal-website/       # Astro blog (zach.lysobey.com)
 ├── project-templates/      # Scaffolding templates for new projects
 ├── simple-predicates/      # Dependency-free type-narrowing predicates (TypeScript)
 └── time-units/             # Dependency-free time-unit conversions (TypeScript)

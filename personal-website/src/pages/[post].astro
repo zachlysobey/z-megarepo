@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content'
+
+import PostHeading from '../components/PostHeading.astro'
+import YouTubeVideo from '../components/YouTubeVideo.astro'
+import Layout from '../layouts/Layout.astro'
+import { getPosts } from '../utils/getPosts'
+
+export const getStaticPaths = async () =>
+    (await getPosts()).map((post) => ({
+        params: { post: post.id },
+        props: { post },
+    }))
+
+const { post } = Astro.props
+const { title, youtube } = post.data
+const { Content } = await render(post)
+---
+
+<Layout title={title}>
+    <article>
+        <PostHeading post={post}>{title}</PostHeading>
+        <Content />
+        {youtube && <YouTubeVideo id={youtube} title={title} />}
+    </article>
+</Layout>

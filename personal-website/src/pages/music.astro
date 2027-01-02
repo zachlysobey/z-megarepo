@@ -1,0 +1,27 @@
+---
+import Callout from '../components/Callout.astro'
+import PostList from '../components/PostList.astro'
+import { bands } from '../data/bands'
+import Layout from '../layouts/Layout.astro'
+import { getPosts } from '../utils/getPosts'
+
+const posts = (await getPosts()).filter(({ data }) =>
+    data.tags.includes('music'),
+)
+---
+
+<Layout title="#music">
+    <Callout>
+        <h3>Bands I've Been in</h3>
+        <ul>
+            {bands.map(({ url, title }) => (
+                <li>
+                    <a href={url}>{title}</a>
+                </li>
+            ))}
+        </ul>
+    </Callout>
+    <h2>#music</h2>
+    <PostList posts={posts} />
+    <a href="/">back home</a>
+</Layout>

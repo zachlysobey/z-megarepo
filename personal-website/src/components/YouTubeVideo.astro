@@ -1,0 +1,26 @@
+---
+interface Props {
+    id: string
+    title: string
+}
+
+const { id, title } = Astro.props
+---
+
+<iframe
+    src={`https://www.youtube.com/embed/${id}`}
+    title={title}
+    loading="lazy"
+    allowfullscreen
+></iframe>
+
+<style>
+    iframe {
+        display: block;
+        width: 100%;
+        max-width: 640px;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 1.5rem;
+        border: 0;
+    }
+</style>

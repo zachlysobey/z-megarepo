@@ -1,0 +1,72 @@
+---
+import githubLogo from '../images/github-logo-white.png'
+
+const navItems = [
+    { name: '/root', href: '/' },
+    { name: '#music', href: '/music/' },
+    { name: '#programming', href: '/programming/' },
+]
+---
+
+<header>
+    <div class="body">
+        <a class="title" href="/">
+            Zach Lysobey
+        </a>
+        <nav>
+            {navItems.map(({ name, href }) => (
+                <a href={href}>{name}</a>
+            ))}
+        </nav>
+        <a
+            class="github"
+            href="https://github.com/zachlysobey/z-megarepo/tree/master/personal-website"
+        >
+            <img src={githubLogo.src} alt="GitHub" width="80" />
+        </a>
+    </div>
+</header>
+
+<style>
+    header {
+        background: var(--accent);
+        margin-bottom: 3rem;
+    }
+
+    .body {
+        position: relative;
+        max-width: var(--page-width);
+        margin: 0 auto;
+        padding: 1.5rem 1rem;
+    }
+
+    a {
+        color: white;
+        text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+        text-decoration: underline;
+        outline-color: white;
+    }
+
+    .title {
+        font: bold 2.25rem/1.1 var(--heading-font);
+        text-shadow: 2px 2px 4px black;
+    }
+
+    nav {
+        display: flex;
+        gap: 1.5rem;
+        margin: 0.5rem 0.75rem 0;
+        font-family: monospace;
+    }
+
+    .github {
+        position: absolute;
+        top: 2.25rem;
+        right: 0.5rem;
+        transform: rotate(45deg);
+    }
+</style>

@@ -1,0 +1,31 @@
+---
+import '../styles/global.css'
+
+import Analytics from '../components/Analytics.astro'
+import Header from '../components/Header.astro'
+
+interface Props {
+    title?: string
+}
+
+const { title } = Astro.props
+const siteTitle = 'Zach Lysobey'
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Zach Lysobey's personal site" />
+        <link rel="icon" href="/favicon.ico" />
+        <title>{title ? `${siteTitle} - ${title}` : siteTitle}</title>
+        <Analytics />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <slot />
+        </main>
+    </body>
+</html>

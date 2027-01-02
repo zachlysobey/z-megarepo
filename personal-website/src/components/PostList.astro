@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+import { createExcerpt } from '../utils/createExcerpt'
+import PostHeading from './PostHeading.astro'
+import YouTubeVideo from './YouTubeVideo.astro'
+
+interface Props {
+    posts: CollectionEntry<'posts'>[]
+}
+
+const { posts } = Astro.props
+---
+
+{posts.map((post) => (
+    <article>
+        <PostHeading post={post}>
+            <a href={`/${post.id}/`}>{post.data.title}</a>
+        </PostHeading>
+        <p set:html={createExcerpt(post.rendered?.html ?? '')} />
+        {post.data.youtube && (
+            <YouTubeVideo id={post.data.youtube} title={post.data.title} />
+        )}
+        <ul>
+            {post.data.tags.map((tag) => (
+                <li>#{tag}</li>
+            ))}
+        </ul>
+    </article>
+))}
+
+<style>
+    article {
+        margin-bottom: 2.5rem;
+    }
+
+    a:not(:hover, :focus-visible) {
+        text-decoration: none;
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.75rem;
+        padding: 0;
+        list-style: none;
+        font: 0.75rem monospace;
+    }
+</style>

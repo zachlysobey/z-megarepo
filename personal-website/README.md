@@ -1,19 +1,27 @@
 # personal-website
 
-Zach's personal site and blog, a Gatsby 2 site served at
-<https://zach.lysobey.com>.
+Zach's personal site and blog, an [Astro](https://docs.astro.build) site
+served at <https://zach.lysobey.com>.
 
 ## Development
 
 ```bash
 nvm use && npm install
-npm start     # dev server with live reload
-npm test      # build the site, then check the built pages
+npm run dev     # dev server with live reload, drafts included
+npm run check   # type check
+npm run format
+npm test        # unit tests, then build the site and check its pages
 ```
 
-Posts are Markdown files in `src/pages/<year>/`. The `path` in a post's
-frontmatter is its URL, and `draft: true` keeps it off the post lists,
-though its page and `/drafts` are still public.
+## Posts
+
+Posts are Markdown files in `src/content/posts/<year>/`. Their frontmatter is
+validated against the schema in
+[`src/content.config.ts`](./src/content.config.ts), and `path` sets the URL.
+Posts with `draft: true` show up in the dev server but are never published.
+
+Link to pages with a trailing slash (`/music/`). Without it, the bucket
+redirects to `/music/index.html`.
 
 ## Deployment
 
@@ -24,16 +32,9 @@ Cloudflare serves the bucket at the site's domain. See
 
 ## Analytics
 
-Production builds load Google Analytics from [`gatsby-ssr.js`](./gatsby-ssr.js),
-except for visitors who send Do Not Track. Keep the same measurement ID through
-a rebuild so the stats stay continuous. Page views after in-site navigation
-rely on "Enhanced measurement" being on for the web data stream.
-
-## Pinned toolchain
-
-Gatsby 2 needs Node 14, so this project stays off the repo-wide LTS
-version, and [Renovate](../renovate.json) skips it. Both exceptions end when
-the site is rebuilt on a current framework.
+Production builds load Google Analytics from
+[`Analytics.astro`](./src/components/Analytics.astro), except for visitors who
+send Do Not Track.
 
 ## License
 
