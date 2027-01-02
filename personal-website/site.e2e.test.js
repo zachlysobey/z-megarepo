@@ -26,13 +26,24 @@ const posts = fs
             .map((file) => readFrontmatter(path.join(postsDir, name, file))),
     )
 
-const loadPage = (route) => {
+const loadHtml = (file) => {
     document.documentElement.innerHTML = fs.readFileSync(
-        path.join(publicDir, route, 'index.html'),
+        path.join(publicDir, file),
         'utf8',
     )
     return document
 }
+
+const loadPage = (route) => loadHtml(path.join(route, 'index.html'))
+
+const findHtmlFiles = (dir = '') =>
+    fs
+        .readdirSync(path.join(publicDir, dir), { withFileTypes: true })
+        .flatMap((entry) => {
+            const file = path.join(dir, entry.name)
+            if (entry.isDirectory()) return findHtmlFiles(file)
+            return file.endsWith('.html') ? [file] : []
+        })
 
 const linkedPaths = (route) =>
     [
@@ -72,5 +83,46 @@ describe('built site', () => {
 
     it('has a not found page', () => {
         expect(fs.existsSync(path.join(publicDir, '404.html'))).toBe(true)
+    })
+
+    describe('analytics', () => {
+        const measurementId = 'G-79M67WPV7S'
+        const disableFlag = `ga-disable-${measurementId}`
+
+        const runConfigScript = (doNotTrack) => {
+            Object.defineProperty(navigator, 'doNotTrack', {
+                value: doNotTrack,
+                configurable: true,
+            })
+            const script = [
+                ...loadPage('/').querySelectorAll('script:not([src])'),
+            ].find(({ textContent }) => textContent.includes(measurementId))
+            window.eval(script.textContent)
+        }
+
+        afterEach(() => {
+            delete window.dataLayer
+            delete window[disableFlag]
+            delete navigator.doNotTrack
+        })
+
+        it.each(findHtmlFiles())('loads once on %s', (file) => {
+            const loaders = loadHtml(file).querySelectorAll(
+                `script[src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"]`,
+            )
+            expect(loaders).toHaveLength(1)
+        })
+
+        it('configures the measurement ID', () => {
+            runConfigScript(null)
+            const commands = window.dataLayer.map((args) => [...args])
+            expect(commands).toContainEqual(['config', measurementId])
+            expect(window[disableFlag]).toBe(false)
+        })
+
+        it('is disabled when the visitor asks not to be tracked', () => {
+            runConfigScript('1')
+            expect(window[disableFlag]).toBe(true)
+        })
     })
 })
